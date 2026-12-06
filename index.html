@@ -3,88 +3,581 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#f5f5f7" />
-  <meta name="description" content="Secure access to a curated digital resource." />
-  <title>The Resource Vault — Private Access</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="styles.css" />
+  <title>Happy to Help Publishers</title>
+
+  <!-- Google Font: Inter -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+
+  <!-- Official Razorpay Checkout Script -->
   <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+
+  <style>
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: #F6F7F9;
+      color: #111827;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    /* Subtle iOS-style Glass Header */
+    .glass-nav {
+      background: rgba(246, 247, 249, 0.82);
+      backdrop-filter: blur(16px);
+      -webkit-backdrop-filter: blur(16px);
+    }
+
+    /* Clean Book Cover Card Elevation */
+    .book-card {
+      transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.28s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .book-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 20px 38px -12px rgba(15, 23, 42, 0.12);
+    }
+
+    /* Subtle Spine Crease on Cover Image */
+    .cover-frame {
+      position: relative;
+      border-radius: 10px 16px 16px 10px;
+      overflow: hidden;
+      box-shadow: 0 12px 24px -8px rgba(15, 23, 42, 0.18);
+    }
+    .cover-frame::after {
+      content: '';
+      position: absolute;
+      inset: 0 auto 0 0;
+      width: 10px;
+      background: linear-gradient(90deg, rgba(255,255,255,0.35), rgba(0,0,0,0.14) 60%, transparent);
+      pointer-events: none;
+    }
+  </style>
 </head>
-<body>
-  <div class="ambient ambient-one"></div><div class="ambient ambient-two"></div>
-  <main class="shell">
-    <nav class="nav">
-      <a class="brand" href="#"><span class="brand-mark">V</span><span id="brandName">THE RESOURCE VAULT</span></a>
-      <span class="nav-note"><i></i> PRIVATE ACCESS</span>
-    </nav>
 
-    <section class="hero">
-      <div class="eyebrow"><span class="eyebrow-line"></span> A LITTLE SOMETHING, JUST FOR YOU</div>
-      <h1>Good things<br>are worth <em>unlocking.</em></h1>
-      <p class="hero-copy">Get secure access to the complete resource folder. A simple one-time payment, then it lands straight in your inbox.</p>
-    </section>
+<body class="min-h-screen flex flex-col selection:bg-slate-900 selection:text-white">
 
-    <section class="access-card">
-      <div class="card-top">
+  <!-- ===================================================================== -->
+  <!-- MINIMAL STICKY HEADER                                                 -->
+  <!-- ===================================================================== -->
+  <header class="sticky top-0 z-30 glass-nav border-b border-slate-200/70">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 h-16 sm:h-20 flex items-center justify-between">
+      <a href="#" onclick="navigateToHome(event)" class="flex items-center gap-3 group">
+        <div class="w-9 h-9 rounded-xl bg-slate-900 text-white flex items-center justify-center font-semibold text-sm shadow-sm group-hover:scale-105 transition-transform">
+          H
+        </div>
         <div>
-          <div class="step-label">01 <span>— YOUR DETAILS</span></div>
-          <h2>Where should we<br>send your access?</h2>
+          <h1 class="text-base sm:text-lg font-semibold tracking-tight text-slate-900">
+            Happy to Help Publishers
+          </h1>
+          <p class="text-[11px] text-slate-500">Original Digital Books &amp; PDF Editions</p>
         </div>
-        <div class="lock-icon" aria-hidden="true">
-          <svg viewBox="0 0 24 24" fill="none"><rect x="4" y="10" width="16" height="11" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="M8 10V7a4 4 0 0 1 8 0v3" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/><circle cx="12" cy="15.5" r="1" fill="currentColor"/></svg>
-        </div>
-      </div>
+      </a>
 
-      <form id="accessForm" novalidate>
-        <label for="name">YOUR NAME</label>
-        <input id="name" name="name" type="text" placeholder="How should we address you?" maxlength="80" autocomplete="name" required>
-        <label for="email">EMAIL ADDRESS</label>
-        <input id="email" name="email" type="email" placeholder="you@example.com" maxlength="150" autocomplete="email" required>
+      <span class="text-xs font-medium text-slate-500 bg-white px-3 py-1.5 rounded-full border border-slate-200/80 shadow-2xs">
+        Instant PDF Download
+      </span>
+    </div>
+  </header>
 
-        <div class="delivery-heading">
-          <label>02 — CHOOSE YOUR DELIVERY</label>
-          <span>Pick one</span>
-        </div>
-        <div class="delivery-options">
-          <label class="delivery-option selected">
-            <input type="radio" name="delivery" value="drive" checked>
-            <span class="option-icon drive-icon">
-              <svg viewBox="0 0 24 24" fill="none"><path d="m9 3 3.5 0 8 14h-4L9 3Z" fill="currentColor" opacity=".8"/><path d="M5.5 10 2 17h16l2-3.5H9.5" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/><path d="m9 3 3.5 0 8 14" stroke="currentColor" stroke-width="1.5"/></svg>
-            </span>
-            <span class="option-copy"><strong>Google Drive link</strong><small>Get a private access link by email</small></span>
-            <span class="radio-dot"></span>
-          </label>
-          <label class="delivery-option">
-            <input type="radio" name="delivery" value="attachment">
-            <span class="option-icon mail-icon">
-              <svg viewBox="0 0 24 24" fill="none"><rect x="3" y="5" width="18" height="14" rx="3" stroke="currentColor" stroke-width="1.5"/><path d="m4 7 8 6 8-6" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
-            </span>
-            <span class="option-copy"><strong>Folder via email</strong><small>Receive the folder as a ZIP attachment</small></span>
-            <span class="radio-dot"></span>
-          </label>
-        </div>
+  <!-- ===================================================================== -->
+  <!-- VIEW 1: 3x3 STOREFRONT GRID (9 BOOKS)                                 -->
+  <!-- ===================================================================== -->
+  <main id="storefrontView" class="flex-1 max-w-5xl w-full mx-auto px-5 sm:px-8 py-10 sm:py-12">
+    <div class="mb-8 sm:mb-10">
+      <h2 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">Published Books</h2>
+      <p class="text-sm text-slate-500 mt-1">Select any book cover below to view details, complete payment, and download the PDF.</p>
+    </div>
 
-        <div class="price-row">
-          <div><span class="price-caption">ONE-TIME ACCESS FEE</span><div class="price">₹300<span>.00</span></div></div>
-          <span class="secure-note"><svg viewBox="0 0 16 16" fill="none"><path d="M4 7V5a4 4 0 0 1 8 0v2" stroke="currentColor" stroke-width="1.3"/><rect x="2.5" y="7" width="11" height="7" rx="2" stroke="currentColor" stroke-width="1.3"/></svg> Secure checkout</span>
-        </div>
-        <button class="pay-button" id="payButton" type="submit">
-          <span>Continue to payment</span><span class="button-arrow">↗</span>
-        </button>
-        <p class="fine-print">By continuing, you agree to receive the requested digital resource after successful payment verification.</p>
-        <p class="form-message" id="formMessage" role="status" aria-live="polite"></p>
-      </form>
-    </section>
-
-    <section class="trust-row">
-      <div><span class="trust-symbol">✳</span><span>One-time payment</span></div>
-      <div><span class="trust-symbol">⌁</span><span>Verified before delivery</span></div>
-      <div><span class="trust-symbol">◈</span><span>Sent to your email</span></div>
-    </section>
-    <footer><span>© <span id="year"></span> THE RESOURCE VAULT</span><span>MADE TO BE SIMPLE <b>·</b> BUILT TO BE SECURE</span></footer>
+    <!-- Responsive 3x3 Grid -->
+    <div id="booksGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 gap-6 sm:gap-8">
+      <!-- 9 Book Cards rendered automatically from the BOOKS array below -->
+    </div>
   </main>
-  <script src="app.js"></script>
+
+  <!-- ===================================================================== -->
+  <!-- VIEW 2: DEDICATED BOOK DETAIL & CHECKOUT PAGE (#book-1 ... #book-9)   -->
+  <!-- ===================================================================== -->
+  <section id="bookDetailView" class="hidden flex-1 max-w-4xl w-full mx-auto px-5 sm:px-8 py-8 sm:py-12">
+    <!-- Back Navigation -->
+    <button
+      onclick="navigateToHome(event)"
+      class="inline-flex items-center gap-2 text-sm font-medium text-slate-600 hover:text-slate-900 bg-white px-4 py-2 rounded-full border border-slate-200/90 shadow-2xs mb-8 transition-colors"
+    >
+      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+        <path stroke-linecap="round" stroke-linejoin="round" d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18" />
+      </svg>
+      <span>Back to Books</span>
+    </button>
+
+    <!-- Book Detail Card -->
+    <div id="bookDetailCard" class="bg-white rounded-3xl border border-slate-200/80 p-6 sm:p-10 shadow-sm">
+      <!-- Populated dynamically when a book is clicked -->
+    </div>
+  </section>
+
+  <!-- ===================================================================== -->
+  <!-- MINIMAL FOOTER                                                        -->
+  <!-- ===================================================================== -->
+  <footer class="border-t border-slate-200/70 py-7 mt-12">
+    <div class="max-w-5xl mx-auto px-5 sm:px-8 flex flex-col sm:flex-row items-center justify-between gap-2 text-xs text-slate-400">
+      <span>© Happy to Help Publishers. All rights reserved.</span>
+      <span>Payments powered by Razorpay</span>
+    </div>
+  </footer>
+
+  <!-- Clean Toast Notification Container (No alert() popups) -->
+  <div id="toastBox" class="fixed bottom-5 right-5 z-50 flex flex-col gap-2 max-w-sm pointer-events-none"></div>
+
+  <!-- ===================================================================== -->
+  <!-- JAVASCRIPT: RAZORPAY CONFIG + 9 BOOKS DATA + CHECKOUT & DOWNLOAD      -->
+  <!-- ===================================================================== -->
+  <script>
+    /**
+     * =========================================================================
+     * 1. RAZORPAY CONFIGURATION — EDIT YOUR RAZORPAY VALUES HERE
+     * =========================================================================
+     */
+    const RAZORPAY_CONFIG = {
+      // [EDIT HERE]: Replace with your actual Razorpay Key ID (e.g. "rzp_live_xxxxxxxx" or "rzp_test_xxxxxxxx")
+      keyId: "rzp_live_U8oEomxTC1YgVJ",
+
+      // [EDIT HERE]: Your publisher name displayed inside the Razorpay payment popup
+      companyName: "Happy to Help Publishers",
+
+      // [EDIT HERE]: Currency code ("INR" for Indian Rupees)
+      currency: "INR",
+
+      // [EDIT HERE]: Set to `false` once you paste your real `keyId` above!
+      // While `true`, clicking "Buy Book" simulates a Razorpay checkout so you can test the full download flow right away.
+      demoMode: false
+    };
+
+    /**
+     * Helper to generate clean sample cover images (Sample Cover 1 to Sample Cover 9).
+     * Once you replace `coverImage` below with your own image path (e.g., "images/book1.jpg"),
+     * your real image will be shown automatically!
+     */
+    function createSampleCover(number, accentColor) {
+      const svg = `
+        <svg xmlns="http://www.w3.org/2000/svg" width="600" height="800" viewBox="0 0 600 800">
+          <defs>
+            <linearGradient id="g${number}" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="${accentColor}" />
+              <stop offset="100%" stop-color="#0F172A" />
+            </linearGradient>
+          </defs>
+          <rect width="600" height="800" fill="url(#g${number})" />
+          <rect x="44" y="44" width="512" height="712" rx="20" fill="none" stroke="rgba(255,255,255,0.22)" stroke-width="2" />
+          <text x="300" y="130" fill="rgba(255,255,255,0.75)" font-family="Inter, sans-serif" font-size="20" font-weight="600" letter-spacing="4" text-anchor="middle">HAPPY TO HELP PUBLISHERS</text>
+          <circle cx="300" cy="365" r="78" fill="rgba(255,255,255,0.12)" />
+          <text x="300" y="382" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="48" font-weight="700" text-anchor="middle">0${number}</text>
+          <text x="300" y="510" fill="#FFFFFF" font-family="Inter, sans-serif" font-size="36" font-weight="700" text-anchor="middle">Sample Cover ${number}</text>
+          <text x="300" y="555" fill="rgba(255,255,255,0.75)" font-family="Inter, sans-serif" font-size="20" text-anchor="middle">Replace with your cover image</text>
+          <text x="300" y="705" fill="rgba(255,255,255,0.65)" font-family="Inter, sans-serif" font-size="18" text-anchor="middle">PDF EDITION • sample${number}.pdf</text>
+        </svg>
+      `;
+      return "data:image/svg+xml;charset=utf-8," + encodeURIComponent(svg.trim());
+    }
+
+    /**
+     * =========================================================================
+     * 2. YOUR 9 BOOKS LIST — EDIT COVER IMAGES, PDF PATHS, TITLES & PRICES HERE
+     * =========================================================================
+     * How to add your own files:
+     * 1. Put your cover images in an `images/` folder next to `index.html` and set:
+     *    coverImage: "images/book1.jpg"
+     * 2. Put your PDF books in a `pdfs/` folder next to `index.html` and set:
+     *    pdfFile: "pdfs/sample1.pdf"
+     */
+    const BOOKS = [
+      {
+        id: "book-1",
+        title: "THE GRID AT SHADOW RIDGE",
+        price: 19.99, // Price in INR (₹)
+        coverImage: "SHADOW RIDGE COVER.jpg", // [EDIT HERE]: e.g. "images/book1.jpg"
+        pdfFile: "THE GRID at SHADOW RIDGE.pdf",               // [EDIT HERE]: path to your PDF file
+        description: "Complete digital PDF edition ready for instant download on your phone, tablet, or computer immediately after checkout."
+      },
+      {
+        id: "book-2",
+        title: "স্বপ্নের পথে অদম্য",
+        price: 24.99,
+        coverImage: "স্বপ্নের পথে অদম্যCOVER.jpg", // [EDIT HERE]: e.g. "images/book2.jpg"
+        pdfFile: "স্বপ্নের পথে অদম্য.pdf",               // [EDIT HERE]: path to your PDF file
+        description: "High-resolution digital PDF edition formatted for comfortable reading across all devices."
+      },
+      {
+        id: "book-3",
+        title: "C_Programming_Handbook V1.2",
+        price: 49.00,
+        coverImage:"C Programming Handbook_ V1.2.png" , // [EDIT HERE]: e.g. "images/book3.jpg"
+        pdfFile: "C_Programming_Handbook_for_Newbies_V1_2_Theory_Expanded.pdf",               // [EDIT HERE]: path to your PDF file
+        description: "Original publication from Happy to Help Publishers. Buy once and keep the PDF file forever."
+      },
+      {
+        id: "book-4",
+        title: "C_Programming_Handbook_V1.1",
+        price: 1.00,
+        coverImage: "C Programming Handbook for Newbies V1.png", // [EDIT HERE]: e.g. "images/book4.jpg"
+        pdfFile: "C_Programming_Handbook_for_Newbies.pdf",               // [EDIT HERE]: path to your PDF file
+        description: "Full-length PDF book with crisp typography and instant device download upon payment."
+      },
+    //   {
+    //     id: "book-5",
+    //     title: "Sample Book Edition 5",
+    //     price: 199,
+    //     coverImage: createSampleCover(5, "#DB2777"), // [EDIT HERE]: e.g. "images/book5.jpg"
+    //     pdfFile: "pdfs/sample5.pdf",               // [EDIT HERE]: path to your PDF file
+    //     description: "Author-direct PDF edition. Click Buy Book to complete your Razorpay payment and download immediately."
+    //   },
+    //   {
+    //     id: "book-6",
+    //     title: "Sample Book Edition 6",
+    //     price: 349,
+    //     coverImage: createSampleCover(6, "#D97706"), // [EDIT HERE]: e.g. "images/book6.jpg"
+    //     pdfFile: "pdfs/sample6.pdf",               // [EDIT HERE]: path to your PDF file
+    //     description: "Comprehensive digital edition delivered directly to your device as a downloadable PDF."
+    //   },
+    //   {
+    //     id: "book-7",
+    //     title: "Sample Book Edition 7",
+    //     price: 179,
+    //     coverImage: createSampleCover(7, "#059669"), // [EDIT HERE]: e.g. "images/book7.jpg"
+    //     pdfFile: "pdfs/sample7.pdf",               // [EDIT HERE]: path to your PDF file
+    //     description: "Cleanly formatted digital book available for immediate offline reading after purchase."
+    //   },
+    //   {
+    //     id: "book-8",
+    //     title: "Sample Book Edition 8",
+    //     price: 229,
+    //     coverImage: createSampleCover(8, "#2563EB"), // [EDIT HERE]: e.g. "images/book8.jpg"
+    //     pdfFile: "pdfs/sample8.pdf",               // [EDIT HERE]: path to your PDF file
+    //     description: "Official digital release by Happy to Help Publishers. Instant PDF access after payment."
+    //   },
+    //   {
+    //     id: "book-9",
+    //     title: "Sample Book Edition 9",
+    //     price: 299,
+    //     coverImage: createSampleCover(9, "#E11D48"), // [EDIT HERE]: e.g. "images/book9.jpg"
+    //     pdfFile: "pdfs/sample9.pdf",               // [EDIT HERE]: path to your PDF file
+    //     description: "Complete PDF edition ready to download and read anytime on any device."
+    //   }
+    ];
+
+    /**
+     * =========================================================================
+     * 3. STATE & PAGE ROUTING (#book-1 ... #book-9)
+     * =========================================================================
+     */
+    const STORAGE_KEY = "hthp_unlocked_books";
+    let unlockedBooks = new Set(JSON.parse(localStorage.getItem(STORAGE_KEY) || "[]"));
+
+    function saveUnlockedBooks() {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify([...unlockedBooks]));
+    }
+
+    // Listen for URL hash changes (supports browser Back & Forward buttons like separate pages)
+    window.addEventListener("hashchange", handleRoute);
+    window.addEventListener("DOMContentLoaded", () => {
+      renderBooksGrid();
+      handleRoute();
+    });
+
+    function handleRoute() {
+      const hash = window.location.hash.replace("#", "");
+      const selectedBook = BOOKS.find(b => b.id === hash);
+
+      const storefrontView = document.getElementById("storefrontView");
+      const bookDetailView = document.getElementById("bookDetailView");
+
+      if (selectedBook) {
+        storefrontView.classList.add("hidden");
+        bookDetailView.classList.remove("hidden");
+        renderBookDetailPage(selectedBook);
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      } else {
+        bookDetailView.classList.add("hidden");
+        storefrontView.classList.remove("hidden");
+        renderBooksGrid();
+      }
+    }
+
+    function navigateToBook(bookId) {
+      window.location.hash = bookId;
+    }
+
+    function navigateToHome(event) {
+      if (event) event.preventDefault();
+      history.pushState("", document.title, window.location.pathname + window.location.search);
+      handleRoute();
+    }
+
+    /**
+     * =========================================================================
+     * 4. RENDER 3x3 BOOK GRID
+     * =========================================================================
+     */
+    function renderBooksGrid() {
+      const grid = document.getElementById("booksGrid");
+      grid.innerHTML = BOOKS.map(book => {
+        const isPaid = unlockedBooks.has(book.id);
+        return `
+          <div
+            onclick="navigateToBook('${book.id}')"
+            class="book-card cursor-pointer bg-white rounded-3xl p-4 sm:p-5 border border-slate-200/80 flex flex-col justify-between"
+          >
+            <div>
+              <!-- Book Cover Image -->
+              <div class="cover-frame aspect-[3/4] w-full bg-slate-100 mb-4">
+                <img
+                  src="${book.coverImage}"
+                  alt="${book.title}"
+                  class="w-full h-full object-cover"
+                  onerror="this.src='${createSampleCover(book.id.split('-')[1] || 1, '#334155')}'"
+                />
+                ${
+                  isPaid
+                    ? `<span class="absolute top-3 right-3 px-2.5 py-1 rounded-full text-[11px] font-semibold bg-emerald-600 text-white shadow">Purchased</span>`
+                    : ""
+                }
+              </div>
+
+              <!-- Book Title -->
+              <h3 class="font-semibold text-base text-slate-900 line-clamp-1">
+                ${book.title}
+              </h3>
+              <p class="text-xs text-slate-400 mt-0.5">${book.pdfFile}</p>
+            </div>
+
+            <!-- Price & Action Indicator -->
+            <div class="mt-4 pt-3 border-t border-slate-100 flex items-center justify-between">
+              <span class="text-base font-bold text-slate-900">₹${book.price}</span>
+              <span class="text-xs font-semibold text-indigo-600">
+                ${isPaid ? "Download PDF →" : "View & Buy →"}
+              </span>
+            </div>
+          </div>
+        `;
+      }).join("");
+    }
+
+    /**
+     * =========================================================================
+     * 5. RENDER DEDICATED BOOK DETAIL & PAYMENT PAGE
+     * =========================================================================
+     */
+    function renderBookDetailPage(book) {
+      const isPaid = unlockedBooks.has(book.id);
+      const container = document.getElementById("bookDetailCard");
+      const fileName = book.pdfFile.split("/").pop();
+
+      container.innerHTML = `
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-8 items-start">
+          
+          <!-- Left Column: Large Book Cover Image -->
+          <div class="md:col-span-5 flex justify-center">
+            <div class="cover-frame w-60 sm:w-full max-w-[280px] aspect-[3/4] bg-slate-100">
+              <img
+                src="${book.coverImage}"
+                alt="${book.title}"
+                class="w-full h-full object-cover"
+                onerror="this.src='${createSampleCover(book.id.split('-')[1] || 1, '#334155')}'"
+              />
+            </div>
+          </div>
+
+          <!-- Right Column: Book Details, Embedded PDF Box & Buy/Download CTA -->
+          <div class="md:col-span-7 flex flex-col justify-between space-y-6">
+            <div>
+              <span class="inline-block text-xs font-semibold text-indigo-600 bg-indigo-50 px-3 py-1 rounded-full mb-3">
+                Happy to Help Publishers • Digital Edition
+              </span>
+              <h1 class="text-2xl sm:text-3xl font-bold tracking-tight text-slate-900">
+                ${book.title}
+              </h1>
+              <p class="text-sm text-slate-600 leading-relaxed mt-3">
+                ${book.description}
+              </p>
+            </div>
+
+            <!-- Embedded PDF File Status Box -->
+            <div class="rounded-2xl border ${isPaid ? "border-emerald-200 bg-emerald-50/60" : "border-slate-200 bg-slate-50"} p-4 flex items-center justify-between gap-4">
+              <div class="flex items-center gap-3 min-w-0">
+                <div class="w-11 h-11 rounded-xl ${isPaid ? "bg-emerald-600 text-white" : "bg-slate-900 text-white"} flex items-center justify-center shrink-0">
+                  <svg class="w-5 h-5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                    <path stroke-linecap="round" stroke-linejoin="round" d="M19.5 14.25v-2.625a3.375 3.375 0 00-3.375-3.375h-1.5A1.125 1.125 0 0113.5 7.125v-1.5a3.375 3.375 0 00-3.375-3.375H8.25m2.25 0H5.625c-.621 0-1.125.504-1.125 1.125v17.25c0 .621.504 1.125 1.125 1.125h12.75c.621 0 1.125-.504 1.125-1.125V11.25a9 9 0 00-9-9z" />
+                  </svg>
+                </div>
+                <div class="truncate">
+                  <p class="text-sm font-semibold text-slate-900 truncate">${fileName}</p>
+                  <p class="text-xs ${isPaid ? "text-emerald-700 font-medium" : "text-slate-500"}">
+                    ${isPaid ? "Unlocked & Ready for Direct Download" : "Locked PDF • Complete payment below to unlock"}
+                  </p>
+                </div>
+              </div>
+
+              <span class="px-2.5 py-1 rounded-full text-[11px] font-semibold shrink-0 ${isPaid ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-700"}">
+                ${isPaid ? "Unlocked" : "Locked"}
+              </span>
+            </div>
+
+            <!-- Price & Payment / Direct Download Buttons -->
+            <div class="pt-4 border-t border-slate-100 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <div>
+                <span class="text-xs text-slate-400 block">Price (Inclusive of all taxes)</span>
+                <span class="text-3xl font-bold text-slate-900">₹${book.price}</span>
+              </div>
+
+              ${
+                isPaid
+                  ? `<button
+                      onclick="triggerDirectPdfDownload('${book.id}')"
+                      class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-sm bg-emerald-600 hover:bg-emerald-700 text-white shadow-md flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                        <path stroke-linecap="round" stroke-linejoin="round" d="M3 16.5v2.25A2.25 2.25 0 005.25 21h13.5A2.25 2.25 0 0021 18.75V16.5M16.5 12L12 16.5m0 0L7.5 12m4.5 4.5V3" />
+                      </svg>
+                      <span>Download PDF Again</span>
+                    </button>`
+                  : `<button
+                      onclick="startRazorpayPayment('${book.id}')"
+                      class="w-full sm:w-auto px-7 py-3.5 rounded-2xl font-semibold text-sm bg-slate-900 hover:bg-indigo-600 text-white shadow-md flex items-center justify-center gap-2 transition-colors"
+                    >
+                      <span>Buy Book (₹${book.price})</span>
+                    </button>`
+              }
+            </div>
+          </div>
+        </div>
+      `;
+    }
+
+    /**
+     * =========================================================================
+     * 6. RAZORPAY CHECKOUT & DIRECT PDF DOWNLOAD HANDLER
+     * =========================================================================
+     */
+    function startRazorpayPayment(bookId) {
+      const book = BOOKS.find(b => b.id === bookId);
+      if (!book) return;
+
+      const isPlaceholder = !RAZORPAY_CONFIG.keyId || RAZORPAY_CONFIG.keyId.includes("REPLACE_WITH_YOUR_KEY");
+
+      // Demo Mode: Lets you test the exact Buy -> Pay -> Direct PDF Download flow before adding your live key
+      if (RAZORPAY_CONFIG.demoMode || isPlaceholder || typeof window.Razorpay === "undefined") {
+        openDemoRazorpayPopup(book);
+        return;
+      }
+
+      // Live / Test Razorpay Checkout Options
+      const options = {
+        key: RAZORPAY_CONFIG.keyId,
+        amount: Math.round(book.price * 100), // Razorpay expects amount in paise
+        currency: RAZORPAY_CONFIG.currency,
+        name: RAZORPAY_CONFIG.companyName,
+        description: book.title,
+        handler: function (response) {
+          // Called automatically when payment succeeds
+          handlePaymentCompleted(book.id, response.razorpay_payment_id);
+        },
+        theme: {
+          color: "#111827"
+        }
+      };
+
+      const rzp = new window.Razorpay(options);
+      rzp.on("payment.failed", function (response) {
+        showToast("Payment failed: " + (response.error.description || "Please try again."), "error");
+      });
+      rzp.open();
+    }
+
+    // Built-in Razorpay Test Checkout Modal (used when demoMode: true)
+    function openDemoRazorpayPopup(book) {
+      const existing = document.getElementById("demoRzpModal");
+      if (existing) existing.remove();
+
+      const modalHtml = `
+        <div id="demoRzpModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 bg-slate-950/60 backdrop-blur-xs">
+          <div class="w-full max-w-sm rounded-3xl overflow-hidden bg-white border border-slate-200 shadow-2xl">
+            <div class="bg-[#2B84EA] text-white p-5 flex items-center justify-between">
+              <div>
+                <p class="text-[10px] uppercase tracking-wider opacity-85">Razorpay Checkout (Demo Mode)</p>
+                <h4 class="font-bold text-sm">${RAZORPAY_CONFIG.companyName}</h4>
+              </div>
+              <span class="text-lg font-bold">₹${book.price}</span>
+            </div>
+            <div class="p-6 space-y-4">
+              <div>
+                <p class="text-xs text-slate-400">Book</p>
+                <p class="text-sm font-semibold text-slate-900">${book.title}</p>
+              </div>
+              <p class="text-xs text-slate-500 leading-relaxed">
+                Click below to simulate a successful Razorpay payment. Once you paste your real <code class="bg-slate-100 px-1 rounded">keyId</code> and set <code class="bg-slate-100 px-1 rounded">demoMode: false</code>, the real Razorpay UPI/Card window will appear.
+              </p>
+              <button
+                onclick="document.getElementById('demoRzpModal').remove(); handlePaymentCompleted('${book.id}', 'pay_demo_' + Date.now());"
+                class="w-full py-3 rounded-2xl font-semibold text-sm bg-[#2B84EA] hover:bg-blue-600 text-white shadow-sm"
+              >
+                Pay ₹${book.price} &amp; Download PDF
+              </button>
+              <button
+                onclick="document.getElementById('demoRzpModal').remove();"
+                class="w-full py-2 text-xs font-medium text-slate-400 hover:text-slate-700"
+              >
+                Cancel
+              </button>
+            </div>
+          </div>
+        </div>
+      `;
+      document.body.insertAdjacentHTML("beforeend", modalHtml);
+    }
+
+    function handlePaymentCompleted(bookId, paymentId) {
+      unlockedBooks.add(bookId);
+      saveUnlockedBooks();
+
+      const book = BOOKS.find(b => b.id === bookId);
+      if (book) {
+        renderBookDetailPage(book);
+        triggerDirectPdfDownload(book.id);
+        showToast(`Payment successful (${paymentId})! Downloading ${book.pdfFile}...`, "success");
+      }
+    }
+
+    /**
+     * Directly downloads the PDF file to the user's device using <a download>
+     */
+    function triggerDirectPdfDownload(bookId) {
+      const book = BOOKS.find(b => b.id === bookId);
+      if (!book) return;
+
+      const fileName = book.pdfFile.split("/").pop() || `${book.id}.pdf`;
+      const link = document.createElement("a");
+      link.href = book.pdfFile;
+      link.setAttribute("download", fileName);
+      document.body.appendChild(link);
+      link.click();
+      link.remove();
+    }
+
+    /**
+     * Clean Non-Blocking Toast Banner
+     */
+    function showToast(message, type = "info") {
+      const box = document.getElementById("toastBox");
+      const toast = document.createElement("div");
+      const bg = type === "success" ? "bg-emerald-600" : type === "error" ? "bg-rose-600" : "bg-slate-900";
+      toast.className = `pointer-events-auto px-4 py-3 rounded-2xl text-xs font-medium text-white shadow-lg transition-all duration-300 ${bg}`;
+      toast.textContent = message;
+      box.appendChild(toast);
+      setTimeout(() => toast.remove(), 4000);
+    }
+  </script>
 </body>
 </html>
